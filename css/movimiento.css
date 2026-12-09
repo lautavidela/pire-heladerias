@@ -1,0 +1,77 @@
+.titulo-capas > * { display: block; }
+.capitulos article { position: relative; align-items: center; padding-block: clamp(2.5rem, 6vw, 6rem); }
+.capitulos .micro strong {
+  display: block; font: 800 clamp(3.8rem, 8vw, 8rem)/.95 var(--display);
+  color: #ff9294; letter-spacing: -.045em;
+}
+.capitulos article::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: linear-gradient(90deg, #e85356 0 24%, #ffffff42 24%); transform-origin: left;
+}
+.capitulos article + article { border: 0; }
+.ventana-foto { overflow: hidden; background: #e85356; }
+.fotos-actuales { align-items: start; }
+.fotos-actuales figure + figure { margin-top: clamp(1rem, 4vw, 4rem); }
+@media (max-width: 720px) { .fotos-actuales figure + figure { margin-top: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .titulo-capas > *, [data-entrada="titular"].en-escena,
+  .encabezado.en-escena h2, .visita .en-escena h2 {
+    animation: corte-titular .8s cubic-bezier(.18,.74,.2,1) backwards;
+  }
+  .titulo-capas > em { animation-delay: .12s; }
+  .archivo.en-escena { animation: apoyar-foto 1.05s cubic-bezier(.18,.8,.24,1) both; }
+  [data-entrada="fecha"].en-escena { animation: none; }
+  [data-entrada="fecha"].en-escena strong { animation: imprimir-fecha .85s cubic-bezier(.18,.76,.25,1) both; }
+  [data-entrada="fecha"].en-escena > div { animation: corte-titular .8s .1s both; }
+  [data-entrada="fecha"].en-escena::after { animation: trazar-linea 1s .1s ease both; }
+  [data-entrada="fotograma"].en-escena { animation: none; }
+  .en-escena .ventana-foto img { animation: abrir-obturador .95s cubic-bezier(.22,.78,.23,1) both; }
+  .en-escena figcaption { animation: entrada-editorial .75s .18s both; }
+  [data-entrada="resumen"].en-escena { animation: abrir-obturador .65s ease-out backwards; }
+  [data-entrada="resumen"]:focus-within { animation: none; }
+  .tamanos input:checked + strong { animation: imprimir-fecha .32s ease-out; }
+  .header nav a { background: linear-gradient(#ab252c,#ab252c) left bottom/0 2px no-repeat; transition: background-size .25s ease; }
+  .header nav a:is(:hover,:focus-visible,[aria-current="page"]) { background-size: 100% 2px; }
+  .boton .flecha { transition: translate .25s ease; }
+  .boton:is(:hover,:focus-visible) .flecha { translate: 3px -2px; }
+  @supports (animation-timeline: view()) {
+    .apertura { view-timeline-name: --archivo; }
+    .archivo.en-escena img { animation: luz-archivo linear both; animation-timeline: --archivo; animation-range: contain 0% exit 90%; }
+    .fotos-actuales { view-timeline-name: --fotos; }
+    .fotos-actuales figure:nth-child(2) .ventana-foto { animation: desplazar-copia linear both; animation-timeline: --fotos; }
+  }
+  @view-transition { navigation: auto; }
+  ::view-transition-new(root) { animation: pasar-pagina .46s cubic-bezier(.22,.75,.24,1) both; }
+  ::view-transition-old(root) { animation: none; }
+}
+@keyframes pasar-pagina { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes corte-titular {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(.28em) skewY(2deg); }
+  to { clip-path: inset(-12%); transform: none; }
+}
+@keyframes apoyar-foto {
+  from { opacity: .15; transform: perspective(950px) translateY(2rem) rotateY(-18deg) rotate(-7deg); }
+  to { opacity: 1; transform: rotate(2deg); }
+}
+@keyframes imprimir-fecha {
+  from { opacity: .2; transform: translateY(.16em) rotate(-4deg) scale(.93); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes trazar-linea { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes abrir-obturador { from { clip-path: inset(0 98% 0 0); } to { clip-path: inset(0); } }
+@keyframes luz-archivo { from { filter: sepia(.42) contrast(.92); } to { filter: sepia(0) contrast(1.09); } }
+@keyframes desplazar-copia { from { transform: translateY(1rem); } to { transform: translateY(-.5rem); } }
+@media (prefers-reduced-motion: no-preference) and (min-width: 721px) {
+  @supports (animation-timeline: view()) {
+    .capitulos { view-timeline-name: --capitulos; }
+    .capitulos::before {
+      content: ""; display: block; height: clamp(.5rem, 1.6vw, 1.5rem); background: #e85356;
+      transform-origin: left; animation: trazar-linea linear both;
+      animation-timeline: --capitulos; animation-range: entry 0% contain 65%;
+    }
+    .foto-tarjeta { view-timeline-name: --especialidad; }
+    .foto-tarjeta > div { animation: encuadrar-rotulo linear both; animation-timeline: --especialidad; animation-range: entry 0% contain 30%; }
+  }
+}
+@keyframes encuadrar-rotulo { from { transform: translateY(1.5rem); } to { transform: none; } }

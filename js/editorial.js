@@ -9,7 +9,7 @@
       observador.unobserve(target);
     });
   }, { threshold: .14 });
-  document.querySelectorAll("[data-entrada]").forEach((elemento) => observador.observe(elemento));
+
 
   const galeria = document.getElementById("galeria-pire");
   const pasos = document.querySelector(".pasos-galeria");

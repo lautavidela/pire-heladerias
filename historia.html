@@ -12,6 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/editorial.css">
   <link rel="stylesheet" href="css/historia.css">
+  <link rel="stylesheet" href="css/movimiento.css">
+  <script defer src="js/movimiento.js"></script>
 </head>
 <body class="pagina-historia">
   <a class="skip" href="#relato">Saltar a la historia</a>
@@ -26,26 +28,26 @@
     <div class="marco apertura">
       <div>
         <p class="micro">NUESTRA HISTORIA · GENERAL ALVEAR, MENDOZA</p>
-        <h1>Helados de <em>familia.</em></h1>
+        <h1 class="titulo-capas"><span>Helados de</span> <em>familia.</em></h1>
         <p>Antes de que hubiera un mostrador, había un carrito. En los últimos años de la década del 40, nuestros abuelos salían a recorrer General Alvear con el helado que ellos mismos preparaban.</p>
       </div>
-      <figure class="archivo">
+      <figure class="archivo" data-entrada="archivo">
         <img src="assets/editorial/carrito.jpg" width="298" height="230" alt="Fotografía de época del carrito de reparto de la familia">
         <figcaption>El carrito de reparto · Archivo de Piré</figcaption>
       </figure>
     </div>
     <section class="capitulos">
       <div class="marco">
-        <article><p class="micro">FINES DE LOS 40</p><div><h2>Por las calles de Alvear</h2><p>Nuestra familia llegó de Italia y empezó a elaborar helados en Mendoza. Los abuelos se ocupaban de todo, desde la preparación hasta la venta. En el barrio los reconocían por los carritos con los que hacían el reparto callejero.</p></div></article>
-        <article><p class="micro">1986</p><div><h2>Una heladería en Neuquén</h2><p>En 1986 abrió una heladería Piré en la ciudad de Neuquén. Con sucursales en distintos puntos de la zona, el helado que la familia había empezado a repartir en General Alvear llegó a nuevos mostradores.</p></div></article>
+        <article data-entrada="fecha"><p class="micro">FINES DE LOS <strong>40</strong></p><div><h2>Por las calles de Alvear</h2><p>Nuestra familia llegó de Italia y empezó a elaborar helados en Mendoza. Los abuelos se ocupaban de todo, desde la preparación hasta la venta. En el barrio los reconocían por los carritos con los que hacían el reparto callejero.</p></div></article>
+        <article data-entrada="fecha"><p class="micro"><strong>1986</strong></p><div><h2>Una heladería en Neuquén</h2><p>En 1986 abrió una heladería Piré en la ciudad de Neuquén. Con sucursales en distintos puntos de la zona, el helado que la familia había empezado a repartir en General Alvear llegó a nuevos mostradores.</p></div></article>
       </div>
     </section>
     <section class="marco actualidad">
-      <p class="micro">PIRÉ HOY</p><h2>Del obrador a la vitrina</h2>
+      <p class="micro">PIRÉ HOY</p><h2 data-entrada="titular">Del obrador a la vitrina</h2>
       <p>Preparamos el helado a diario, con cremas, chocolates y frutas secas. En la vitrina conviven el chocolate con almendras, el limón granizado y los gustos light. Y para quienes vienen a sentarse a la mesa, también hay café, tortas y postres.</p>
       <div class="fotos-actuales">
-        <figure><img src="assets/editorial/vitrina.webp" width="1200" height="610" alt="Mostrador con las bandejas de helado de Piré" loading="lazy"><figcaption>La vitrina de General Alvear</figcaption></figure>
-        <figure><img src="assets/editorial/tortas.webp" width="1200" height="610" alt="Tortas de chocolate y frutos rojos" loading="lazy"><figcaption>La pastelería de la casa</figcaption></figure>
+        <figure data-entrada="fotograma"><div class="ventana-foto"><img src="assets/editorial/vitrina.webp" width="1200" height="610" alt="Mostrador con las bandejas de helado de Piré" loading="lazy"></div><figcaption>La vitrina de General Alvear</figcaption></figure>
+        <figure data-entrada="fotograma"><div class="ventana-foto"><img src="assets/editorial/tortas.webp" width="1200" height="610" alt="Tortas de chocolate y frutos rojos" loading="lazy"></div><figcaption>La pastelería de la casa</figcaption></figure>
       </div>
       <a class="boton boton-rojo" href="/#carta">Explorá la carta ↗</a>
     </section>

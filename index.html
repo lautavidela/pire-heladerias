@@ -19,6 +19,8 @@
   <script defer src="js/pedido.js"></script>
   <link rel="stylesheet" href="css/pedido.css">
   <script type="module" src="js/experiencia.mjs"></script>
+  <link rel="stylesheet" href="css/movimiento.css">
+  <script defer src="js/movimiento.js"></script>
 </head>
 <body>
   <a class="skip" href="#carta">Saltar a la carta</a>
@@ -42,7 +44,7 @@
         <div class="marco portada-interior">
           <div class="portada-texto">
             <p class="micro origen"><span></span> GENERAL ALVEAR, MENDOZA</p>
-            <h1 id="titulo">HELADO<br><em>DE ORIGEN.</em></h1>
+            <h1 id="titulo" class="titulo-capas"><span>HELADO</span> <em>DE ORIGEN.</em></h1>
             <p class="bajada">Helado artesanal de una familia mendocina. Una historia que empezó en General Alvear, en los años 40.</p>
             <div class="acciones">
               <a class="boton boton-rojo" href="#carta">Explorá la carta <span class="flecha diagonal abajo" aria-hidden="true"></span></a>
@@ -108,7 +110,7 @@
     <section id="pedido" class="pedido" aria-labelledby="titulo-pedido">
       <div class="marco seccion">
         <p class="micro">DELIVERY EN GENERAL ALVEAR</p>
-        <h2 id="titulo-pedido">Armá tu pedido.</h2>
+        <h2 id="titulo-pedido" data-entrada="titular">Armá tu pedido.</h2>
         <div class="armador" hidden>
           <div class="opciones-pedido">
             <fieldset>
@@ -125,7 +127,7 @@
             <label class="solo-lectura" for="sabor-pedido">Lista completa de sabores</label>
             <select id="sabor-pedido"></select>
           </div>
-          <div class="resumen-pedido">
+          <div class="resumen-pedido" data-entrada="resumen">
             <h3>Tu pote</h3>
             <p id="estado-pedido" role="status"></p>
             <ul id="bochas-pedido"></ul>
