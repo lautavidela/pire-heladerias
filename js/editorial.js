@@ -11,6 +11,26 @@
   }, { threshold: .14 });
   document.querySelectorAll("[data-entrada]").forEach((elemento) => observador.observe(elemento));
 
+  const galeria = document.getElementById("galeria-pire");
+  const pasos = document.querySelector(".pasos-galeria");
+  const [anterior, siguiente] = pasos.querySelectorAll("button");
+  function actualizarGaleria() {
+    const recorrido = galeria.scrollWidth - galeria.clientWidth;
+    pasos.hidden = recorrido < 2;
+    anterior.disabled = galeria.scrollLeft < 2;
+    siguiente.disabled = galeria.scrollLeft >= recorrido - 2;
+  }
+  function avanzar(direccion) {
+    const [primera, segunda] = galeria.children;
+    const paso = segunda.offsetLeft - primera.offsetLeft;
+    galeria.scrollBy({ left: direccion * paso, behavior: movimiento.matches ? "smooth" : "instant" });
+  }
+  anterior.addEventListener("click", () => avanzar(-1));
+  siguiente.addEventListener("click", () => avanzar(1));
+  galeria.addEventListener("scroll", actualizarGaleria, { passive: true });
+  new ResizeObserver(actualizarGaleria).observe(galeria);
+  actualizarGaleria();
+
   const catalogo = document.getElementById("catalogo");
   const categorias = document.getElementById("categorias");
   const campo = document.getElementById("buscar");

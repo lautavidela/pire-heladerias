@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#100d0e">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Helado artesanal, tortas heladas y cafetería en General Alvear, Mendoza. Conocé la carta de Piré y pedí por WhatsApp.">
   <title>Piré Heladerías · Helado artesanal en General Alvear</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e12739'/%3E%3Ctext x='8' y='24' font-family='sans-serif' font-weight='900' font-size='23' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="assets/marca/favicon.ico" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@
   <a class="skip" href="#carta">Saltar a la carta</a>
   <header class="header">
     <div class="header-inner">
-      <a class="marca" href="#inicio" aria-label="Piré Heladerías, inicio">PIRÉ<span>.</span><small>HELADERÍAS</small></a>
+      <a class="marca" href="#inicio" aria-label="Piré Heladerías, inicio"><img src="assets/marca/logo.jpg" alt="Piré Helados &amp; Delicatessen" width="208" height="106"></a>
       <nav aria-label="Principal"><a href="#carta">La carta</a><a href="#historia">Nuestra historia</a><a href="#visitanos">Visitanos</a></nav>
       <a class="boton boton-cabecera" href="#visitanos">Hacé tu pedido <span class="flecha diagonal" aria-hidden="true"></span></a>
     </div>
@@ -91,7 +91,11 @@
 
     <section class="especialidades marco seccion" aria-labelledby="especialidades">
       <div class="encabezado" data-entrada><div><p class="micro">HELADOS &amp; DELICATESSEN</p><h2 id="especialidades">También en Piré.</h2></div></div>
-      <div class="tarjetas">
+      <div id="galeria-pire" class="tarjetas" tabindex="0" role="region" aria-labelledby="especialidades">
+        <article class="foto-tarjeta" data-entrada="foto">
+          <img src="assets/editorial/vitrina.webp" alt="Los gustos de la vitrina de Piré" loading="lazy" decoding="async" width="1200" height="610">
+          <div><h3>Helados</h3><a class="enlace" href="#carta">Descubrí los sabores <span class="flecha diagonal" aria-hidden="true"></span></a></div>
+        </article>
         <article class="foto-tarjeta" data-entrada="foto">
           <img src="assets/editorial/tortas.webp" alt="Tortas de Piré con chocolate y frutos rojos" loading="lazy" decoding="async" width="1200" height="610">
           <div><h3>Tortas y postres</h3><a class="enlace" href="#carta" data-productos>Ver tortas y postres <span class="flecha diagonal" aria-hidden="true"></span></a></div>
@@ -101,9 +105,14 @@
           <div><h3>Cafetería</h3><a class="enlace" href="#visitanos">Vení a Piré <span class="flecha diagonal" aria-hidden="true"></span></a></div>
         </article>
       </div>
+      <div class="pasos-galeria" aria-label="Recorrer especialidades" role="group" hidden>
+        <button type="button" aria-controls="galeria-pire" aria-label="Especialidad anterior">←</button>
+        <button type="button" aria-controls="galeria-pire" aria-label="Especialidad siguiente">→</button>
+      </div>
     </section>
 
     <section id="historia" class="historia">
+      <div class="banda-origen" aria-hidden="true"><span>GENERAL ALVEAR · MENDOZA · GENERAL ALVEAR · MENDOZA · </span></div>
       <div class="marco seccion historia-interior">
         <div data-entrada="historia">
           <p class="micro">NUESTRA HISTORIA</p>
@@ -131,6 +140,6 @@
       </div>
     </section>
   </main>
-  <footer><div class="marco pie" data-entrada><a class="marca" href="#inicio" aria-label="Piré Heladerías, inicio">PIRÉ<span>.</span><small>HELADERÍAS</small></a><p>General Alvear, Mendoza</p><a class="enlace" href="https://instagram.com/pireheladeria" target="_blank" rel="noopener">Instagram <span class="flecha diagonal" aria-hidden="true"></span></a></div></footer>
+  <footer><div class="marco pie" data-entrada><a class="marca" href="#inicio" aria-label="Piré Heladerías, inicio"><img src="assets/marca/logo.jpg" alt="Piré Helados &amp; Delicatessen" width="208" height="106"></a><p>General Alvear, Mendoza</p><a class="enlace" href="https://instagram.com/pireheladeria" target="_blank" rel="noopener">Instagram <span class="flecha diagonal" aria-hidden="true"></span></a></div></footer>
 </body>
 </html>
