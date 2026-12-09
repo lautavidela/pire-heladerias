@@ -1,0 +1,19 @@
+.pagina-historia { color: #242321; background: #f9f7f2; color-scheme: light; }
+.pagina-historia figure { margin: 0; }
+.pagina-historia figcaption { margin-top: .7rem; font: 500 .78rem/1.5 var(--mono); }
+.apertura { padding-block: clamp(3rem, 8vw, 8rem); display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: clamp(2rem, 7vw, 7rem); }
+.apertura h1 { font-size: clamp(4rem, 9vw, 9rem); line-height: .86; margin: .2em 0; }
+.apertura h1 em { color: #ab252c; display: block; }
+.apertura p:last-child, .actualidad > p:not(.micro), .capitulos article div p { max-width: 60ch; font-size: clamp(1rem, 1.5vw, 1.18rem); }
+.apertura .archivo { background: white; padding: .85rem .85rem 1.1rem; box-shadow: 0 12px 32px #21190924; transform: rotate(2deg); width: min(100%, 23rem); justify-self: center; }
+.archivo img { width: 100%; height: auto; }
+.capitulos { background: #222; color: #fff; padding-block: 2rem; }
+.capitulos article { display: grid; grid-template-columns: minmax(9rem, 24%) 1fr; padding-block: 2rem; gap: 1rem; }
+.capitulos article + article { border-top: 1px solid #666; }
+.capitulos .micro { color: #ff9294; }
+.capitulos h2, .actualidad h2 { font-size: clamp(2.4rem, 5.2vw, 5rem); line-height: .96; }
+.actualidad { padding-block: clamp(3rem, 6vw, 6rem); }
+.actualidad > p, .capitulos article div p { margin-block: 1.1rem; }
+.fotos-actuales { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.25rem; margin: 2rem 0; }
+.fotos-actuales img { width: 100%; aspect-ratio: 2/1; height: auto; object-fit: cover; }
+@media (max-width: 720px) { .apertura, .capitulos article, .fotos-actuales { grid-template-columns: 1fr; } .apertura .archivo { width: 82%; } .capitulos .micro { margin: 0; } }

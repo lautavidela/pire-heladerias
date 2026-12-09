@@ -25,7 +25,7 @@
   <header class="header">
     <div class="header-inner">
       <a class="marca" href="#inicio" aria-label="Piré Heladerías, inicio"><img src="assets/marca/logo.jpg" alt="Piré Helados &amp; Delicatessen" width="208" height="106"></a>
-      <nav aria-label="Principal"><a href="#carta">La carta</a><a href="#historia">Nuestra historia</a><a href="#visitanos">Visitanos</a></nav>
+      <nav aria-label="Principal"><a href="#carta">La carta</a><a href="historia.html">Nuestra historia</a><a href="#visitanos">Visitanos</a></nav>
       <a class="boton boton-cabecera" href="#pedido">Hacé tu pedido <span class="flecha diagonal" aria-hidden="true"></span></a>
     </div>
   </header>
@@ -73,7 +73,10 @@
             <div class="cartel-cabecera"><h3 id="titulo-cartel">Sabores</h3></div>
             <p id="recuento" class="recuento micro" role="status"></p>
           <ul class="resultados" id="resultados"></ul>
-          <button id="ver-mas" class="boton boton-contorno" type="button" hidden>Ver más sabores <span class="flecha abajo" aria-hidden="true"></span></button>
+            <div class="paginas-cartel" hidden>
+              <button type="button" aria-label="Página anterior">← Anterior</button>
+              <button type="button" aria-label="Página siguiente">Siguiente →</button>
+            </div>
           </section>
         </div>
         <noscript><a href="https://pireheladerias.com.ar/sabores.html">Abrir la carta de sabores</a></noscript>
@@ -102,18 +105,6 @@
       </div>
     </section>
 
-    <section id="historia" class="historia">
-      <div class="banda-origen" aria-hidden="true"><span>GENERAL ALVEAR · MENDOZA · GENERAL ALVEAR · MENDOZA · </span></div>
-      <div class="marco seccion historia-interior">
-        <div data-entrada="historia">
-          <p class="micro">NUESTRA HISTORIA</p>
-          <h2>De familia.<br>De Alvear.</h2>
-          <p>En los últimos años de la década del 40, una familia de inmigrantes italianos empezó a hacer helado en General Alvear. Los abuelos lo elaboraban y lo repartían por las calles en sus carritos. De ahí viene Piré.</p>
-        </div>
-        <img class="vitrina-historia" data-entrada="foto" src="assets/editorial/vitrina.webp" alt="La vitrina de helados de Piré en General Alvear" loading="lazy" decoding="async" width="1200" height="610">
-      </div>
-    </section>
-
     <section id="pedido" class="pedido" aria-labelledby="titulo-pedido">
       <div class="marco seccion">
         <p class="micro">DELIVERY EN GENERAL ALVEAR</p>
@@ -129,7 +120,7 @@
               </div>
             </fieldset>
             <label for="buscar-pedido">Elegí tus sabores</label>
-            <input type="search" id="buscar-pedido" placeholder="Escribí un sabor, por ejemplo menta" autocomplete="off" aria-controls="coincidencias-pedido">
+            <input type="search" id="buscar-pedido" placeholder="Escribí un sabor, o mirá la lista abajo" autocomplete="off" aria-controls="coincidencias-pedido">
             <div id="coincidencias-pedido" hidden></div>
             <label class="solo-lectura" for="sabor-pedido">Lista completa de sabores</label>
             <select id="sabor-pedido"></select>

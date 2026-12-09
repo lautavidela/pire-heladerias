@@ -258,3 +258,20 @@ footer { border-top: 1px solid var(--borde); }
     }
   }
 }
+.cartel-sabores { width: min(94%, 58rem); padding-bottom: .85rem; border-width: 4px; }
+.cartel-cabecera { padding-block: .55rem; }
+.cartel-cabecera h3 { font-size: clamp(1.7rem, 3.2vw, 2.6rem); }
+.cartel-sabores .resultados { margin-bottom: .65rem; }
+.cartel-sabores .resultados li { min-height: 3.5rem; }
+.cartel-sabores .resultados strong { font-size: clamp(1.15rem, 2vw, 1.5rem); }
+.paginas-cartel { display: flex; justify-content: space-between; gap: .5rem; }
+.paginas-cartel button { color: #222; font: inherit; font-weight: 600; font-size: .85rem; min-height: 44px; border: 0; background: transparent; cursor: pointer; }
+.paginas-cartel button:disabled { opacity: .4; cursor: default; }
+@media (max-width: 720px) {
+  .header-inner { gap: .4rem; }
+  .header-inner nav { display: block; }
+  .header-inner nav a { display: none; }
+  .header-inner nav a[href="historia.html"] { display: inline-block; font-size: .8rem; }
+  .header-inner .marca { width: 64px; flex-shrink: 0; }
+  .header-inner .boton-cabecera { padding: .55rem .7rem; gap: .3rem; font-size: .86rem; }
+}

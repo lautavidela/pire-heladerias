@@ -36,7 +36,8 @@
   const campo = document.getElementById("buscar");
   const lista = document.getElementById("resultados");
   const recuento = document.getElementById("recuento");
-  const verMas = document.getElementById("ver-mas");
+  const paginas = document.querySelector(".paginas-cartel");
+  const [retroceder, adelantar] = paginas.querySelectorAll("button");
   const sabores = window.SABORES_CATEGORIAS;
   const normalizar = (texto) => texto.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
   const grupos = [{ id: "todos", nombre: "Todos" }, ...sabores, { id: "productos", nombre: "Tortas y postres" }];
@@ -50,23 +51,21 @@
     nombre, categoria: "productos", detalle: descripcion,
   }));
   const botones = new Map();
-  const pagina = 12;
+  const movil = matchMedia("(max-width: 720px)");
   let categoria = "todos";
-  let limite = pagina;
+  let inicio = 0;
 
-  function mostrar(ampliar = false) {
+  function mostrar() {
     const consulta = normalizar(campo.value.trim());
     const fuente = categoria === "productos" ? productos : carta;
     const resultados = fuente.filter((item) => (
       (categoria === "todos" || categoria === item.categoria) &&
       normalizar(item.nombre).includes(consulta)
     ));
-    const cantidad = Math.min(limite, resultados.length);
-    const visibles = resultados.slice(ampliar ? lista.children.length : 0, cantidad);
-    if (!ampliar) {
-      [...lista.children].forEach((fila) => observador.unobserve(fila));
-      lista.replaceChildren();
-    }
+    const fin = Math.min(inicio + (movil.matches ? 4 : 6), resultados.length);
+    const visibles = resultados.slice(inicio, fin);
+    [...lista.children].forEach(fila => observador.unobserve(fila));
+    lista.replaceChildren();
     const filas = visibles.map(({ nombre, detalle }, indice) => {
       const fila = document.createElement("li");
       const titulo = document.createElement("strong");
@@ -83,19 +82,17 @@
     lista.append(...filas);
     const sustantivo = categoria === "productos" ? "tortas y postres" : "sabores";
     recuento.textContent = resultados.length
-      ? `${cantidad} de ${resultados.length} ${sustantivo}`
+      ? `${inicio + 1}–${fin} de ${resultados.length} ${sustantivo}`
       : "No encontramos coincidencias. Probá con otro nombre.";
-    verMas.hidden = cantidad === resultados.length;
-    if (ampliar && filas.length) {
-      filas[0].tabIndex = -1;
-      filas[0].focus();
-    }
+    paginas.hidden = inicio === 0 && fin === resultados.length;
+    retroceder.disabled = inicio === 0;
+    adelantar.disabled = fin === resultados.length;
   }
 
   function elegir(id) {
     categoria = id;
     document.querySelector("#titulo-cartel").textContent = id === "todos" ? "Sabores" : grupos.find(grupo => grupo.id === id).nombre;
-    limite = pagina;
+    inicio = 0;
     botones.forEach((boton, clave) => boton.setAttribute("aria-pressed", String(clave === id)));
     campo.placeholder = id === "productos" ? "Buscá una torta o un postre" : "Buscá un sabor";
     mostrar();
@@ -110,12 +107,19 @@
     categorias.append(boton);
   });
   campo.addEventListener("input", () => {
-    limite = pagina;
+    inicio = 0;
     mostrar();
   });
-  verMas.addEventListener("click", () => {
-    limite += pagina;
-    mostrar(true);
+  function cambiarPagina(direccion) {
+    inicio += direccion * (movil.matches ? 4 : 6);
+    mostrar();
+    if (document.activeElement.disabled) (direccion > 0 ? retroceder : adelantar).focus();
+  }
+  retroceder.addEventListener("click", () => cambiarPagina(-1));
+  adelantar.addEventListener("click", () => cambiarPagina(1));
+  movil.addEventListener("change", () => {
+    inicio = 0;
+    mostrar();
   });
   document.querySelector("[data-productos]").addEventListener("click", () => {
     campo.value = "";
