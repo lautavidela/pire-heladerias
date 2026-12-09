@@ -6,6 +6,7 @@ const portada = document.querySelector(".portada");
 const cabina = portada.querySelector(".cabina");
 const visor = portada.querySelector(".visor");
 const canvas = document.getElementById("visor-helado");
+const poster = visor.querySelector(".helado-estatico");
 const instrumentos = portada.querySelector(".instrumentos");
 const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const { crearCono, normalizarObjeto, R_BOCHA } = window.PireHelado.modelo;
@@ -154,6 +155,10 @@ async function iniciar() {
     camara.position.set(.18, 1.65 + .21 * bocha, distancia);
     camara.lookAt(0, 1.50 + .19 * bocha, 0);
     renderer.render(escena, camara);
+    if (!poster.hidden) {
+      poster.hidden = true;
+      instrumentos.hidden = false;
+    }
 
     if (moviendo) agendar();
     else tiempoAnterior = 0;
@@ -182,13 +187,12 @@ async function iniciar() {
   canvas.addEventListener("webglcontextlost", (event) => {
     event.preventDefault();
     operativo = false;
-    portada.classList.remove("con-modelo");
+    poster.hidden = false;
     instrumentos.hidden = canvas.hidden = true;
   });
   canvas.addEventListener("webglcontextrestored", () => {
     operativo = true;
-    portada.classList.add("con-modelo");
-    instrumentos.hidden = canvas.hidden = false;
+    canvas.hidden = false;
     dimensionar();
     agendar();
   });
@@ -205,8 +209,7 @@ async function iniciar() {
     agendar();
   }).observe(cabina);
 
-  portada.classList.add("con-modelo");
-  canvas.hidden = instrumentos.hidden = false;
+  canvas.hidden = false;
   canvas.dataset.modelo = "webgl";
   dimensionar();
   agendar();

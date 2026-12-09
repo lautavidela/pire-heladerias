@@ -1,22 +1,22 @@
 .portada { overflow: visible; }
 .cabina { position: relative; isolation: isolate; overflow: hidden; }
-.portada.con-modelo { min-height: 340svh; }
-.con-modelo .cabina { --resplandor: #575757; --fondo-visor: #2d2d2d; position: sticky; top: 74px; min-height: calc(100svh - 74px); display: grid; align-items: center; background: radial-gradient(ellipse at 72% 44%,var(--resplandor) 0%,var(--fondo-visor) 28%,#1a1a1a 57%,#161616 80%); }
-.con-modelo .portada-interior { z-index: 3; width: min(100% - 2 * var(--margen), 1340px); min-height: calc(100svh - 74px); padding-block: 2rem 8rem; pointer-events: none; }
-.con-modelo .portada-interior a, .con-modelo .portada-interior button { pointer-events: auto; }
-.con-modelo .escena { opacity: 0; pointer-events: none; }
-.con-modelo h1 { font-size: clamp(4.7rem, 8.8vw, 9.25rem); }
-.visor { display: none; }
-.con-modelo .visor { display: block; position: absolute; inset: 0 0 0 36%; overflow: hidden; }
+.portada { min-height: 340svh; }
+.portada .cabina { --resplandor: #575757; --fondo-visor: #2d2d2d; position: sticky; top: 74px; min-height: calc(100svh - 74px); display: grid; align-items: center; background: radial-gradient(ellipse at 72% 44%,var(--resplandor) 0%,var(--fondo-visor) 28%,#1a1a1a 57%,#161616 80%); }
+.portada .portada-interior { z-index: 3; width: min(100% - 2 * var(--margen), 1340px); min-height: calc(100svh - 74px); padding-block: 2rem 8rem; pointer-events: none; }
+.portada .portada-interior a, .portada .portada-interior button { pointer-events: auto; }
+
+.portada h1 { font-size: clamp(4.7rem, 8.8vw, 9.25rem); }
+.helado-estatico { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.portada .visor { display: block; position: absolute; inset: 0 0 0 36%; overflow: hidden; }
 .visor canvas { display: block; position: relative; z-index: 2; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
 .visor canvas:active { cursor: grabbing; }
-.con-modelo .visor::before, .con-modelo .visor::after { position: absolute; content: ""; pointer-events: none; }
-.con-modelo .visor::before {
+.portada .visor::before, .portada .visor::after { position: absolute; content: ""; pointer-events: none; }
+.portada .visor::before {
   inset: 8% 8% 12%;
   background: repeating-linear-gradient(90deg,transparent 0 47px,#ffffff12 47px 48px), repeating-linear-gradient(0deg,transparent 0 47px,#ffffff12 47px 48px);
   mask-image: radial-gradient(ellipse,#000 15%,transparent 72%);
 }
-.con-modelo .visor::after {
+.portada .visor::after {
   width: 78%; height: 60%; top: 18%; left: 11%; border-radius: 50%; transform: rotate(-26deg);
   border: 1px solid #ffffff30; box-shadow: inset 0 0 42px #ffffff08,0 0 55px #ffffff08;
 }
@@ -25,20 +25,20 @@
 .panel-modelo button { min-height: 42px; padding: .45rem .65rem; border-radius: .28rem; color: var(--papel); border: 1px solid #ffffff55; background: #181818eb; font-size: .81rem; font-weight: 700; }
 .panel-modelo button[aria-pressed="true"], .panel-modelo button:hover { background: #aa262b; }
 @media (max-width: 720px) {
-  .portada.con-modelo { min-height: 300svh; }
-  .con-modelo .cabina { top: 62px; min-height: calc(100svh - 62px); padding: 0; background: radial-gradient(ellipse at 50% 36%,var(--resplandor) 0%,var(--fondo-visor) 36%,#1a1a1a 68%); }
-  .con-modelo .portada-interior { min-height: calc(100svh - 62px); display: grid; align-content: start; padding-top: calc(clamp(228px, 42svh, 390px) + clamp(1.75rem, 5svh, 3rem)); padding-bottom: 4rem; }
-  .con-modelo .visor { inset: 0 0 auto; height: clamp(228px, 42svh, 390px); }
-  .con-modelo h1 { font-size: clamp(3.2rem, 13.6vw, 6rem); }
-  .con-modelo .bajada { font-size: .9rem; margin-bottom: .72rem; }
-  .con-modelo .acciones { gap: .45rem .8rem; }
-  .con-modelo .acciones .enlace { font-size: .77rem; }
-  .con-modelo .acciones .boton { min-height: 42px; padding: .45rem .68rem; font-size: .85rem; }
+  .portada { min-height: 300svh; }
+  .portada .cabina { top: 62px; min-height: calc(100svh - 62px); padding: 0; background: radial-gradient(ellipse at 50% 36%,var(--resplandor) 0%,var(--fondo-visor) 36%,#1a1a1a 68%); }
+  .portada .portada-interior { min-height: calc(100svh - 62px); display: grid; align-content: start; padding-top: calc(clamp(228px, 42svh, 390px) + clamp(1.75rem, 5svh, 3rem)); padding-bottom: 4rem; }
+  .portada .visor { inset: 0 0 auto; height: clamp(228px, 42svh, 390px); }
+  .portada h1 { font-size: clamp(3.2rem, 13.6vw, 6rem); }
+  .portada .bajada { font-size: .9rem; margin-bottom: .72rem; }
+  .portada .acciones { gap: .45rem .8rem; }
+  .portada .acciones .enlace { font-size: .77rem; }
+  .portada .acciones .boton { min-height: 42px; padding: .45rem .68rem; font-size: .85rem; }
   .instrumentos { left: 0; right: 0; display: grid; gap: .45rem; bottom: .85rem; }
   .panel-modelo { justify-content: end; }
   .panel-modelo button { min-height: 38px; font-size: .73rem; padding-inline: .44rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .portada.con-modelo { min-height: auto; }
-  .con-modelo .cabina { position: relative; top: auto; }
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .portada { min-height: auto; }
+  .portada .cabina { position: relative; top: auto; }
 }

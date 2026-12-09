@@ -12,7 +12,7 @@
   --margen: clamp(1.25rem, 5vw, 5rem);
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 5.75rem; }
+html { scroll-padding-top: 5.75rem; }
 body { margin: 0; background: var(--fondo); color: var(--papel); font: 1rem/1.5 var(--texto); }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -275,3 +275,5 @@ footer { border-top: 1px solid var(--borde); }
   .header-inner .marca { width: 64px; flex-shrink: 0; }
   .header-inner .boton-cabecera { padding: .55rem .7rem; gap: .3rem; font-size: .86rem; }
 }
+
+@media (prefers-reduced-motion: no-preference) { html:focus-within { scroll-behavior: smooth; } }
