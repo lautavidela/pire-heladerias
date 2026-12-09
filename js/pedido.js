@@ -90,6 +90,7 @@
       const fila = document.createElement("li");
       const bocha = document.createElement("span");
       bocha.className = "bocha-pedido";
+      bocha.classList.toggle("granizada", /granizad|rocher/i.test(sabor.nombre));
       bocha.style.setProperty("--color", sabor.color);
       bocha.setAttribute("aria-hidden", "true");
       const quitar = document.createElement("button");

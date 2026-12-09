@@ -15,7 +15,8 @@
 #estado-pedido { margin: .6rem 0; }
 #bochas-pedido { list-style: none; padding: 0; }
 #bochas-pedido li { display: flex; align-items: center; gap: .7rem; border-top: 1px solid #ddd; padding-block: .4rem; }
-.bocha-pedido { flex: none; width: 45px; height: 41px; background: radial-gradient(ellipse at 30% 24%, #fff6, transparent 47%, #0004 96%), var(--color) url(../assets/helado/textura-pedido.webp) center/cover; background-blend-mode: normal, multiply; border-radius: 50% 52% 42% 38% / 63% 64% 31% 32%; box-shadow: inset -3px -4px 5px #0002, 0 3px 3px #0002; }
+.bocha-pedido { --relieve: url(../assets/helado/bocha-artesanal.webp); flex: none; width: clamp(54px, 8vw, 72px); aspect-ratio: 1; background: var(--color) var(--relieve) center/contain no-repeat; background-blend-mode: multiply; mask: var(--relieve) center/contain no-repeat; }
+.bocha-pedido.granizada { --relieve: url(../assets/helado/bocha-granizada.webp); }
 #bochas-pedido button { margin-left: auto; width: 44px; height: 44px; color: #333; background: transparent; border: 0; font-size: 1.5rem; }
 #enviar-pedido[aria-disabled=true] { color: #555; background: #ddd; }
 @media (max-width: 720px) { .armador { grid-template-columns: minmax(0,1fr); gap: 1.25rem; } }
