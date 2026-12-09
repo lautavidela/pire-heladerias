@@ -1,0 +1,21 @@
+.pedido { color-scheme: light; background: #f4f4f2; color: #1a1a1a; }
+.pedido .micro { color: #a9232a; }
+.armador { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); margin-top: 2.5rem; }
+.armador fieldset { border: 0; padding: 0; margin: 0 0 1.7rem; min-width: 0; }
+.armador legend, .opciones-pedido > label { display: block; font-weight: 700; margin-bottom: .65rem; }
+.tamanos { display: grid; grid-template-columns: repeat(3,1fr); gap: .45rem; }
+.tamanos label { position: relative; display: grid; cursor: pointer; padding: .8rem; border: 1px solid #999; border-radius: .3rem; }
+.tamanos label:has(:checked) { background: #1a1a1a; color: white; }
+.tamanos input { position: absolute; right: .3rem; top: .3rem; accent-color: #bb2533; }
+.tamanos strong { font: 700 clamp(1.8rem,4vw,3rem)/1.2 var(--display); }
+.tamanos small { font-size: .76rem; }
+#sabor-pedido { width: 100%; min-height: 48px; padding: .65rem; background: white; color: #1a1a1a; font: inherit; border-radius: .3rem; }
+.resumen-pedido { background: white; border-top: 4px solid var(--rojo); padding: clamp(1.2rem,3vw,2rem); }
+.resumen-pedido h3 { font-size: 2.4rem; line-height: 1; margin: 0; }
+#estado-pedido { margin: .6rem 0; }
+#bochas-pedido { list-style: none; padding: 0; }
+#bochas-pedido li { display: flex; align-items: center; gap: .7rem; border-top: 1px solid #ddd; padding-block: .4rem; }
+.bocha-pedido { flex: none; width: 45px; height: 41px; background: radial-gradient(ellipse at 30% 24%, #fff6, transparent 47%, #0004 96%), var(--color) url(../assets/helado/textura-pedido.webp) center/cover; background-blend-mode: normal, multiply; border-radius: 50% 52% 42% 38% / 63% 64% 31% 32%; box-shadow: inset -3px -4px 5px #0002, 0 3px 3px #0002; }
+#bochas-pedido button { margin-left: auto; width: 44px; height: 44px; color: #333; background: transparent; border: 0; font-size: 1.5rem; }
+#enviar-pedido[aria-disabled=true] { color: #555; background: #ddd; }
+@media (max-width: 720px) { .armador { grid-template-columns: minmax(0,1fr); gap: 1.25rem; } }

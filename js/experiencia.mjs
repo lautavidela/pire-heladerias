@@ -7,13 +7,6 @@ const cabina = portada.querySelector(".cabina");
 const visor = portada.querySelector(".visor");
 const canvas = document.getElementById("visor-helado");
 const instrumentos = portada.querySelector(".instrumentos");
-const etapa = document.getElementById("etapa-helado");
-const tituloCapitulo = document.getElementById("titulo-capitulo");
-const capitulos = new Map([
-  ["Vista separada", "HELADO\nEN CAPAS."],
-  ["El cucurucho de waffle", "EL\nCUCURUCHO."],
-  ["Las bochas", "DOS\nBOCHAS."],
-]);
 const botones = [...portada.querySelectorAll("[data-sabor]")];
 const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const { crearCono, normalizarObjeto, R_BOCHA } = window.PireHelado.modelo;
@@ -114,7 +107,6 @@ async function iniciar() {
   let tiempoAnterior = 0;
   let muestrasLentas = 0;
   let escala = renderer.getPixelRatio();
-  let faseAnterior;
   let frame = 0;
   let visible = true;
   let operativo = true;
@@ -173,22 +165,6 @@ async function iniciar() {
     contraluz.color.lerp(colorObjetivo, reducir ? 1 : .14);
     renderer.render(escena, camara);
 
-    const fase = progreso < .035 ? "Cucurucho Piré"
-      : progreso < .34 ? "Vista separada"
-      : progreso < .58 ? "El cucurucho de waffle"
-      : progreso < .89 ? "Las bochas" : "Cucurucho listo";
-    if (fase !== faseAnterior) {
-      etapa.textContent = fase;
-      const titulo = capitulos.get(fase);
-      if (titulo) {
-        portada.dataset.capitulo = "";
-        tituloCapitulo.textContent = titulo;
-      } else {
-        delete portada.dataset.capitulo;
-      }
-      faseAnterior = fase;
-    }
-    instrumentos.style.setProperty("--armado", progreso);
     if (moviendo) agendar();
     else tiempoAnterior = 0;
   }

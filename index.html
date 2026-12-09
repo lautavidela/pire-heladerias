@@ -16,6 +16,8 @@
   <script defer src="data/sabores.js"></script>
   <script defer src="data/tortas.js"></script>
   <script defer src="js/editorial.js"></script>
+  <script defer src="js/pedido.js"></script>
+  <link rel="stylesheet" href="css/pedido.css">
   <script type="module" src="js/experiencia.mjs"></script>
 </head>
 <body>
@@ -24,7 +26,7 @@
     <div class="header-inner">
       <a class="marca" href="#inicio" aria-label="Piré Heladerías, inicio"><img src="assets/marca/logo.jpg" alt="Piré Helados &amp; Delicatessen" width="208" height="106"></a>
       <nav aria-label="Principal"><a href="#carta">La carta</a><a href="#historia">Nuestra historia</a><a href="#visitanos">Visitanos</a></nav>
-      <a class="boton boton-cabecera" href="#visitanos">Hacé tu pedido <span class="flecha diagonal" aria-hidden="true"></span></a>
+      <a class="boton boton-cabecera" href="#pedido">Hacé tu pedido <span class="flecha diagonal" aria-hidden="true"></span></a>
     </div>
   </header>
   <main id="inicio">
@@ -40,10 +42,7 @@
         <div class="marco portada-interior">
           <div class="portada-texto">
             <p class="micro origen"><span></span> GENERAL ALVEAR, MENDOZA</p>
-            <div class="titulos-escena">
-              <h1 id="titulo">HELADO<br><em>DE ORIGEN.</em></h1>
-              <p class="titulo-capitulo" id="titulo-capitulo" aria-hidden="true"></p>
-            </div>
+            <h1 id="titulo">HELADO<br><em>DE ORIGEN.</em></h1>
             <p class="bajada">Helado artesanal de una familia mendocina. Una historia que empezó en General Alvear, en los años 40.</p>
             <div class="acciones">
               <a class="boton boton-rojo" href="#carta">Explorá la carta <span class="flecha diagonal abajo" aria-hidden="true"></span></a>
@@ -51,11 +50,6 @@
             </div>
           </div>
           <div class="instrumentos" hidden>
-            <div class="lectura">
-              <span class="micro">HELADO EN 3D</span>
-              <span id="etapa-helado">Cucurucho Piré</span>
-              <div class="pista" aria-hidden="true"><span></span></div>
-            </div>
             <div class="panel-modelo">
               <div class="sabores-3d" role="group" aria-label="Elegí la segunda bocha">
                 <button type="button" data-sabor="0" aria-pressed="true">Frutilla</button>
@@ -63,7 +57,6 @@
                 <button type="button" data-sabor="2" aria-pressed="false">Pistacho</button>
               </div>
               <button type="button" id="girar-helado">Girar <span aria-hidden="true">⟳</span></button>
-              <p class="micro ayuda-3d">ARRASTRÁ PARA GIRAR · BAJÁ PARA VER EL ARMADO</p>
             </div>
           </div>
         </div>
@@ -123,13 +116,41 @@
       </div>
     </section>
 
+    <section id="pedido" class="pedido" aria-labelledby="titulo-pedido">
+      <div class="marco seccion">
+        <p class="micro">DELIVERY EN GENERAL ALVEAR</p>
+        <h2 id="titulo-pedido">Armá tu pedido.</h2>
+        <div class="armador" hidden>
+          <div class="opciones-pedido">
+            <fieldset>
+              <legend>Elegí el tamaño</legend>
+              <div class="tamanos">
+                <label><input type="radio" name="peso" value="cuarto" checked><strong>¼ kg</strong><small>Hasta 3 sabores</small></label>
+                <label><input type="radio" name="peso" value="medio"><strong>½ kg</strong><small>Hasta 3 sabores</small></label>
+                <label><input type="radio" name="peso" value="kilo"><strong>1 kg</strong><small>Hasta 4 sabores</small></label>
+              </div>
+            </fieldset>
+            <label for="sabor-pedido">Elegí tus sabores</label>
+            <select id="sabor-pedido"></select>
+          </div>
+          <div class="resumen-pedido">
+            <h3>Tu pote</h3>
+            <p id="estado-pedido" role="status"></p>
+            <ul id="bochas-pedido"></ul>
+            <a class="boton boton-rojo" id="enviar-pedido" target="_blank" rel="noopener">Realizar pedido por WhatsApp ↗</a>
+          </div>
+        </div>
+        <noscript><a href="https://wa.me/542625424589">Pedí por WhatsApp</a></noscript>
+      </div>
+    </section>
+
     <section id="visitanos" class="marco seccion visita">
       <div data-entrada>
         <p class="micro">GENERAL ALVEAR, MENDOZA</p>
         <h2>Nos vemos<br>en Piré.</h2>
         <p>Hacemos envíos a domicilio en General Alvear.</p>
         <div class="acciones">
-          <a class="boton boton-rojo" href="https://wa.me/542625424589" target="_blank" rel="noopener">Pedí por WhatsApp <span class="flecha diagonal" aria-hidden="true"></span></a>
+          <a class="boton boton-rojo" href="#pedido">Armá tu pedido <span class="flecha diagonal" aria-hidden="true"></span></a>
           <a class="enlace" href="tel:+542625424589">Llamá al 424589</a>
         </div>
       </div>
