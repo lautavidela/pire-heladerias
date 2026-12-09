@@ -117,7 +117,7 @@ footer { border-top: 1px solid var(--borde); }
   .header-inner { min-height: 62px; }
   nav { display: none; }
   html { scroll-padding-top: 4.5rem; }
-  .portada-interior { min-height: auto; padding-top: clamp(260px, 48svh, 450px); padding-bottom: 2rem; }
+  .portada-interior { min-height: auto; padding-top: clamp(292px, 54svh, 500px); padding-bottom: 2rem; }
   .escena { height: 73%; }
   .escena img { object-position: 92% 42%; }
   .escena::after { background: linear-gradient(0deg,#0c090a 0%,#0c090a 11%,#0c090a5e 34%,transparent 63%); }
@@ -220,3 +220,41 @@ footer { border-top: 1px solid var(--borde); }
 .pasos-galeria { display: flex; justify-content: flex-end; gap: .5rem; margin-top: .5rem; }
 .pasos-galeria button { width: 46px; height: 46px; border: 1px solid currentColor; border-radius: 50%; background: transparent; color: white; font-size: 1.2rem; }
 .pasos-galeria button:disabled { opacity: .38; }
+
+.cartel-sabores {
+  position: relative; margin: 3rem auto 0; padding: 0 clamp(.8rem, 3vw, 2.8rem) 1.4rem;
+  border: 5px solid #272727; border-radius: .65rem; background: #fffefa;
+  box-shadow: inset 0 0 0 2px #c6c5bf, 0 6px 0 #adaaa2, 0 12px 20px #18181820;
+  transform-origin: 50% -1.5rem;
+}
+.cartel-sabores::before, .cartel-sabores::after {
+  content: ""; position: absolute; width: .5rem; height: 2rem; top: -1.65rem;
+  border: 2px solid #777; background: #ddd; border-radius: .4rem;
+}
+.cartel-sabores::before { left: 14%; }
+.cartel-sabores::after { right: 14%; }
+.cartel-cabecera { background: #aa262b; color: white; margin-inline: calc(-1 * clamp(.8rem, 3vw, 2.8rem)); padding: .8rem 1rem; text-align: center; }
+.cartel-cabecera h3 { margin: 0; font: 800 clamp(2rem, 5vw, 4rem)/1 var(--display); text-transform: uppercase; letter-spacing: .045em; }
+.cartel-sabores .resultados { gap: 0 2rem; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.cartel-sabores .resultados li { min-height: 4.6rem; border: 0; border-radius: 0; border-bottom: 2px ridge #ddd; padding: .6rem .25rem; }
+.cartel-sabores .resultados strong { font: 700 clamp(1.25rem,2.5vw,1.8rem)/1.05 var(--display); text-transform: uppercase; }
+@media (max-width: 720px) { .cartel-sabores .resultados { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: .8rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  [data-entrada="cartel"].en-escena { animation: balancear-cartel 1.65s ease-out both; }
+}
+@keyframes balancear-cartel {
+  0% { transform: perspective(1000px) rotateX(-9deg) rotate(-1.2deg); }
+  32% { transform: perspective(1000px) rotateX(5deg) rotate(.7deg); }
+  65% { transform: perspective(1000px) rotateX(-2deg) rotate(-.3deg); }
+  100% { transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    #catalogo { view-timeline-name: --paso-carta; }
+    [data-entrada="cartel"].en-escena {
+      animation: balancear-cartel linear both;
+      animation-timeline: --paso-carta;
+      animation-range: entry 0% exit 75%;
+    }
+  }
+}

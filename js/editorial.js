@@ -94,6 +94,7 @@
 
   function elegir(id) {
     categoria = id;
+    document.querySelector("#titulo-cartel").textContent = id === "todos" ? "Sabores" : grupos.find(grupo => grupo.id === id).nombre;
     limite = pagina;
     botones.forEach((boton, clave) => boton.setAttribute("aria-pressed", String(clave === id)));
     campo.placeholder = id === "productos" ? "Buscá una torta o un postre" : "Buscá un sabor";

@@ -1,6 +1,8 @@
 (() => {
   const armador = document.querySelector(".armador");
   const selector = document.querySelector("#sabor-pedido");
+  const buscar = document.querySelector("#buscar-pedido");
+  const coincidencias = document.querySelector("#coincidencias-pedido");
   const lista = document.querySelector("#bochas-pedido");
   const estado = document.querySelector("#estado-pedido");
   const enviar = document.querySelector("#enviar-pedido");
@@ -38,11 +40,44 @@
     });
     selector.append(grupo);
   }
+  const normalizar = texto => texto.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
+  function filtrar() {
+    const consulta = normalizar(buscar.value);
+    coincidencias.replaceChildren();
+    coincidencias.hidden = !consulta || buscar.disabled;
+    selector.hidden = !coincidencias.hidden;
+    if (coincidencias.hidden) return;
+    opciones.forEach((opcion, indice) => {
+      const id = String(indice);
+      if (elegidos.has(id) || !normalizar(opcion.nombre).includes(consulta)) return;
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.textContent = opcion.nombre;
+      boton.addEventListener("click", () => agregar(id));
+      coincidencias.append(boton);
+    });
+    if (!coincidencias.childElementCount) {
+      const aviso = document.createElement("p");
+      aviso.setAttribute("role", "status");
+      aviso.textContent = "No hay sabores disponibles con ese nombre.";
+      coincidencias.append(aviso);
+    }
+  }
+  buscar.addEventListener("input", filtrar);
+  function agregar(id) {
+    if (selector.disabled || !id) return;
+    elegidos.add(id);
+    buscar.value = "";
+    actualizar();
+    (selector.disabled ? lista.lastElementChild.querySelector("button") : buscar).focus();
+  }
   function actualizar() {
     const { nombre, limite } = tamanos[armador.querySelector("input:checked").value];
     const cantidad = elegidos.size;
     const valido = cantidad > 0 && cantidad <= limite;
     selector.disabled = cantidad >= limite;
+    buscar.disabled = selector.disabled;
+    filtrar();
     instruccion.textContent = selector.disabled ? "Llegaste al máximo de sabores" : "Seleccioná un sabor";
     selector.value = "";
     for (const opcion of selector.options) opcion.disabled = opcion === instruccion || elegidos.has(opcion.value);
@@ -80,11 +115,7 @@
       (cantidad === 1 ? "El sabor es " : "Los sabores son ") + gustos + ".";
     enviar.href = "https://wa.me/542625424589?text=" + encodeURIComponent(mensaje);
   }
-  selector.addEventListener("change", () => {
-    if (selector.value) elegidos.add(selector.value);
-    actualizar();
-    if (selector.disabled) lista.lastElementChild.querySelector("button").focus();
-  });
+  selector.addEventListener("change", () => agregar(selector.value));
   armador.querySelector("fieldset").addEventListener("change", actualizar);
   actualizar();
   armador.hidden = false;

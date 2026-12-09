@@ -19,3 +19,8 @@
 #bochas-pedido button { margin-left: auto; width: 44px; height: 44px; color: #333; background: transparent; border: 0; font-size: 1.5rem; }
 #enviar-pedido[aria-disabled=true] { color: #555; background: #ddd; }
 @media (max-width: 720px) { .armador { grid-template-columns: minmax(0,1fr); gap: 1.25rem; } }
+#buscar-pedido { width: 100%; padding: .75rem; min-height: 48px; border: 1px solid #888; border-radius: .3rem; color: #1a1a1a; background: white; margin-bottom: .5rem; }
+#coincidencias-pedido { max-height: 18rem; overflow-y: auto; background: white; border: 1px solid #999; border-radius: .3rem; }
+#coincidencias-pedido button { display: block; width: 100%; min-height: 44px; padding: .65rem .8rem; text-align: left; border: 0; border-bottom: 1px solid #ddd; color: #191919; background: white; }
+#coincidencias-pedido button:hover, #coincidencias-pedido button:focus-visible { background: #f8e5e6; }
+#coincidencias-pedido p { margin: .75rem; }

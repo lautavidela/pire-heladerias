@@ -7,16 +7,10 @@ const cabina = portada.querySelector(".cabina");
 const visor = portada.querySelector(".visor");
 const canvas = document.getElementById("visor-helado");
 const instrumentos = portada.querySelector(".instrumentos");
-const botones = [...portada.querySelectorAll("[data-sabor]")];
 const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const { crearCono, normalizarObjeto, R_BOCHA } = window.PireHelado.modelo;
-const sabores = [
-  { nombre: "frutilla", archivo: "frutilla", color: 0xcf8495 },
-  { nombre: "dulce de leche", archivo: "dulce-de-leche", color: 0xad693a },
-  { nombre: "pistacho", archivo: "pistacho", color: 0x9b9c56 },
-];
+const frutilla = { archivo: "frutilla", color: 0xcf8495 };
 const chocolate = { nombre: "chocolate", archivo: "chocolate", color: 0x633822 };
-const lucesSabor = [0xffa1ac, 0xffbc89, 0xe0e9aa];
 
 function esculpirBocha(punto, ruido, semilla) {
   const y = punto.y / R_BOCHA;
@@ -65,7 +59,7 @@ async function iniciar() {
   const cono = crearCono(THREE);
   normalizarObjeto(THREE, cono);
   const cargador = new THREE.TextureLoader();
-  const texturas = await Promise.all([chocolate, ...sabores].map(async (sabor) => {
+  const texturas = await Promise.all([chocolate, frutilla].map(async (sabor) => {
     try {
       const textura = await cargador.loadAsync(new URL(`../assets/helado/${sabor.archivo}.webp`, import.meta.url).href);
       textura.colorSpace = THREE.SRGBColorSpace;
@@ -87,11 +81,9 @@ async function iniciar() {
   }
 
   const inferior = new THREE.Mesh(geometriaBocha(perlin, 2.3), materialBocha(chocolate, texturas[0]));
-  const superior = new THREE.Mesh(geometriaBocha(perlin, 5.8), materialBocha(sabores[0], texturas[1]));
-  const materiales = sabores.map((sabor, i) => i === 0 ? superior.material : materialBocha(sabor, texturas[i + 1]));
+  const superior = new THREE.Mesh(geometriaBocha(perlin, 5.8), materialBocha(frutilla, texturas[1]));
   const alturaInferior = 1.77;
   const posicion = new THREE.Vector3(-.09, 2.41, .045);
-  const colorObjetivo = new THREE.Color(lucesSabor[0]);
   inferior.position.y = alturaInferior;
   superior.position.copy(posicion);
   modelo.add(cono, inferior, superior);
@@ -99,7 +91,6 @@ async function iniciar() {
 
   let giro = .32;
   let giroObjetivo = giro;
-  let seleccionado = 0;
   let progreso = 0;
   let progresoObjetivo = 0;
   let inicioScroll = 0;
@@ -162,7 +153,6 @@ async function iniciar() {
     const distancia = Math.max(7, 5.7 / camara.aspect) + .85 * bocha - .25 * terminado;
     camara.position.set(.18, 1.65 + .21 * bocha, distancia);
     camara.lookAt(0, 1.50 + .19 * bocha, 0);
-    contraluz.color.lerp(colorObjetivo, reducir ? 1 : .14);
     renderer.render(escena, camara);
 
     if (moviendo) agendar();
@@ -173,19 +163,6 @@ async function iniciar() {
     if (!frame && operativo && visible) frame = requestAnimationFrame(pintar);
   }
 
-  botones.forEach((boton, indice) => {
-    boton.addEventListener("click", () => {
-      if (seleccionado === indice) return;
-      seleccionado = indice;
-      portada.dataset.sabor = indice;
-      colorObjetivo.setHex(lucesSabor[indice]);
-      superior.material = materiales[indice];
-      botones.forEach((item) => item.setAttribute("aria-pressed", String(item === boton)));
-      canvas.setAttribute("aria-label", `Modelo 3D de un cucurucho Piré con chocolate y ${sabores[indice].nombre}`);
-      giroObjetivo += .42;
-      agendar();
-    });
-  });
   document.getElementById("girar-helado").addEventListener("click", () => {
     giroObjetivo += Math.PI / 2;
     agendar();

@@ -51,11 +51,6 @@
           </div>
           <div class="instrumentos" hidden>
             <div class="panel-modelo">
-              <div class="sabores-3d" role="group" aria-label="Elegí la segunda bocha">
-                <button type="button" data-sabor="0" aria-pressed="true">Frutilla</button>
-                <button type="button" data-sabor="1" aria-pressed="false">Dulce de leche</button>
-                <button type="button" data-sabor="2" aria-pressed="false">Pistacho</button>
-              </div>
               <button type="button" id="girar-helado">Girar <span aria-hidden="true">⟳</span></button>
             </div>
           </div>
@@ -74,9 +69,12 @@
             <div id="categorias" class="categorias" role="group" aria-label="Categorías de la carta"></div>
             <label class="buscar"><span class="solo-lectura">Buscar en la carta</span><span class="lupa" aria-hidden="true"></span><input id="buscar" type="search" placeholder="Buscá un sabor" autocomplete="off"></label>
           </div>
-          <p id="recuento" class="recuento micro" role="status"></p>
+          <section class="cartel-sabores" data-entrada="cartel" aria-labelledby="titulo-cartel">
+            <div class="cartel-cabecera"><h3 id="titulo-cartel">Sabores</h3></div>
+            <p id="recuento" class="recuento micro" role="status"></p>
           <ul class="resultados" id="resultados"></ul>
           <button id="ver-mas" class="boton boton-contorno" type="button" hidden>Ver más sabores <span class="flecha abajo" aria-hidden="true"></span></button>
+          </section>
         </div>
         <noscript><a href="https://pireheladerias.com.ar/sabores.html">Abrir la carta de sabores</a></noscript>
       </div>
@@ -130,7 +128,10 @@
                 <label><input type="radio" name="peso" value="kilo"><strong>1 kg</strong><small>Hasta 4 sabores</small></label>
               </div>
             </fieldset>
-            <label for="sabor-pedido">Elegí tus sabores</label>
+            <label for="buscar-pedido">Elegí tus sabores</label>
+            <input type="search" id="buscar-pedido" placeholder="Escribí un sabor, por ejemplo menta" autocomplete="off" aria-controls="coincidencias-pedido">
+            <div id="coincidencias-pedido" hidden></div>
+            <label class="solo-lectura" for="sabor-pedido">Lista completa de sabores</label>
             <select id="sabor-pedido"></select>
           </div>
           <div class="resumen-pedido">
