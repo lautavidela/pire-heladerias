@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 180 180" fill="#c41b25">
+  <defs>
+    <path id="arriba" d="M24 90a66 66 0 0 1 132 0"/>
+    <path id="abajo" d="M14 90a76 76 0 0 0 152 0"/>
+    <path id="rayo" d="M90 43v9" stroke="#c41b25" stroke-width="3" stroke-linecap="round"/>
+  </defs>
+  <g font-family="Arial,sans-serif" font-weight="bold" font-size="14" letter-spacing="2">
+    <text><textPath href="#arriba" startOffset="50%" text-anchor="middle">GENERAL ALVEAR</textPath></text>
+    <text><textPath href="#abajo" startOffset="50%" text-anchor="middle" font-size="12.6" letter-spacing="1.35">MENDOZA, ARGENTINA</textPath></text>
+  </g>
+  <path d="m18 81 2 7 7 2-7 2-2 7-2-7-7-2 7-2Zm144 0 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/>
+  <use href="#rayo"/><use href="#rayo" transform="rotate(25 90 76)"/><use href="#rayo" transform="rotate(-25 90 76)"/><use href="#rayo" transform="rotate(50 90 76)"/><use href="#rayo" transform="rotate(-50 90 76)"/><use href="#rayo" transform="rotate(75 90 76)"/><use href="#rayo" transform="rotate(-75 90 76)"/>
+  <path d="M73 79a17 17 0 1 1 31 7l-13 13Z"/>
+  <g fill="none" stroke="#c41b25" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m34 102 25-28 36 37m-13-13 7-8 9 4 18-23 30 31H86m-10 0H34m10 9h92m-78 9h64m-44 9h24"/>
+    <path d="m46 89 13-7 6 8 1-7 9 8m31-7 9-4 1 7 6-6 10 8"/>
+  </g>
+</svg>

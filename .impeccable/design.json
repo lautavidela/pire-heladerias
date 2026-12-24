@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T19:13:13Z",
+  "title": "Design System: Piré Heladerías",
+  "extensions": {
+    "colorMeta": {
+      "rojo": {
+        "role": "primary",
+        "displayName": "Rojo Piré",
+        "tonalRamp": [
+          "oklch(15% 0.0420 25.5)",
+          "oklch(26% 0.0820 25.5)",
+          "oklch(38% 0.1460 25.5)",
+          "oklch(49% 0.2000 25.5)",
+          "oklch(61% 0.1840 25.5)",
+          "oklch(72% 0.1380 25.5)",
+          "oklch(84% 0.0800 25.5)",
+          "oklch(95% 0.0240 25.5)"
+        ]
+      },
+      "archivo": {
+        "role": "secondary",
+        "displayName": "Cacao del archivo",
+        "tonalRamp": [
+          "oklch(15% 0.0116 33.8)",
+          "oklch(26% 0.0227 33.8)",
+          "oklch(38% 0.0404 33.8)",
+          "oklch(49% 0.0553 33.8)",
+          "oklch(61% 0.0509 33.8)",
+          "oklch(72% 0.0381 33.8)",
+          "oklch(84% 0.0221 33.8)",
+          "oklch(95% 0.0066 33.8)"
+        ]
+      },
+      "visitas": {
+        "role": "secondary",
+        "displayName": "Rosa durazno",
+        "tonalRamp": [
+          "oklch(15% 0.0122 35.6)",
+          "oklch(26% 0.0237 35.6)",
+          "oklch(38% 0.0423 35.6)",
+          "oklch(49% 0.0579 35.6)",
+          "oklch(61% 0.0533 35.6)",
+          "oklch(72% 0.0400 35.6)",
+          "oklch(84% 0.0232 35.6)",
+          "oklch(95% 0.0069 35.6)"
+        ]
+      },
+      "papel": {
+        "role": "neutral",
+        "displayName": "Papel crema",
+        "tonalRamp": [
+          "oklch(15% 0.0065 86.5)",
+          "oklch(26% 0.0126 86.5)",
+          "oklch(38% 0.0225 86.5)",
+          "oklch(49% 0.0308 86.5)",
+          "oklch(61% 0.0283 86.5)",
+          "oklch(72% 0.0212 86.5)",
+          "oklch(84% 0.0123 86.5)",
+          "oklch(95% 0.0037 86.5)"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta marrón",
+        "tonalRamp": [
+          "oklch(15% 0.0093 35.4)",
+          "oklch(26% 0.0182 35.4)",
+          "oklch(38% 0.0325 35.4)",
+          "oklch(49% 0.0445 35.4)",
+          "oklch(61% 0.0409 35.4)",
+          "oklch(72% 0.0307 35.4)",
+          "oklch(84% 0.0178 35.4)",
+          "oklch(95% 0.0053 35.4)"
+        ]
+      },
+      "suave": {
+        "role": "neutral",
+        "displayName": "Marrón suave",
+        "tonalRamp": [
+          "oklch(15% 0.0094 51.1)",
+          "oklch(26% 0.0183 51.1)",
+          "oklch(38% 0.0326 51.1)",
+          "oklch(49% 0.0446 51.1)",
+          "oklch(61% 0.0410 51.1)",
+          "oklch(72% 0.0308 51.1)",
+          "oklch(84% 0.0178 51.1)",
+          "oklch(95% 0.0054 51.1)"
+        ]
+      },
+      "linea": {
+        "role": "neutral",
+        "displayName": "Tinta translúcida",
+        "tonalRamp": [
+          "oklch(15% 0.0093 35.4 / 0.22)",
+          "oklch(26% 0.0182 35.4 / 0.22)",
+          "oklch(38% 0.0325 35.4 / 0.22)",
+          "oklch(49% 0.0445 35.4 / 0.22)",
+          "oklch(61% 0.0409 35.4 / 0.22)",
+          "oklch(72% 0.0307 35.4 / 0.22)",
+          "oklch(84% 0.0178 35.4 / 0.22)",
+          "oklch(95% 0.0053 35.4 / 0.22)"
+        ]
+      },
+      "campo": {
+        "role": "neutral",
+        "displayName": "Blanco cálido",
+        "tonalRamp": [
+          "oklch(15% 0.0018 84.6)",
+          "oklch(26% 0.0035 84.6)",
+          "oklch(38% 0.0062 84.6)",
+          "oklch(49% 0.0085 84.6)",
+          "oklch(61% 0.0079 84.6)",
+          "oklch(72% 0.0059 84.6)",
+          "oklch(84% 0.0034 84.6)",
+          "oklch(95% 0.0010 84.6)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Afiche",
+        "purpose": "Nombre de la heladería dentro del SVG."
+      },
+      "headline": {
+        "displayName": "Titular",
+        "purpose": "Títulos de sección."
+      },
+      "title": {
+        "displayName": "Título",
+        "purpose": "Especialidades y capítulos del relato."
+      },
+      "gusto": {
+        "displayName": "Gusto",
+        "purpose": "Nombre del sabor en la carta."
+      },
+      "body": {
+        "displayName": "Texto",
+        "purpose": "Párrafos, datos y controles."
+      },
+      "label": {
+        "displayName": "Acción",
+        "purpose": "Botón principal."
+      }
+    },
+    "shadows": [
+      {
+        "name": "cono",
+        "value": "10px 18px 10px #7227121c",
+        "purpose": "Sombra de la silueta del cucurucho con drop-shadow."
+      },
+      {
+        "name": "bocha",
+        "value": "12px 21px 16px #49170042",
+        "purpose": "Sombra de la bocha destacada con drop-shadow."
+      },
+      {
+        "name": "postal",
+        "value": "0 12px 24px #2a0e0a33",
+        "purpose": "Separa la foto del carrito de su fondo."
+      },
+      {
+        "name": "aviso",
+        "value": "0 8px 24px #3715083d",
+        "purpose": "Separa la confirmación transitoria de la carta."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.17,.8,.25,1)",
+        "purpose": "Curva de entrada y respuesta de los controles."
+      },
+      {
+        "name": "boton",
+        "value": "0.25s",
+        "purpose": "Cambio de fondo, texto y posición."
+      },
+      {
+        "name": "comanda",
+        "value": "0.45s",
+        "purpose": "Entrada lateral del pedido."
+      },
+      {
+        "name": "franja",
+        "value": "34s linear infinite",
+        "purpose": "Recorre media pista repetida. Se puede pausar y queda quieta con movimiento reducido."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "carta-doble",
+        "value": "1100px"
+      },
+      {
+        "name": "cabecera-compacta",
+        "value": "1000px"
+      },
+      {
+        "name": "columna-unica",
+        "value": "760px"
+      },
+      {
+        "name": "afiche-vertical",
+        "value": "700px"
+      },
+      {
+        "name": "celular-angosto",
+        "value": "380px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Acción principal",
+      "refersTo": "boton",
+      "kind": "button",
+      "description": "Avanza a la revisión del pedido.",
+      "html": "<div class=\"ds-fondo\"><button type=\"button\" class=\"ds-boton\">Revisar pedido <svg class=\"ds-icon\" aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12h18m-8-8 8 8-8 8\"/></svg></button></div>",
+      "css": ".ds-fondo{background:var(--papel,#fff5df);padding:.8rem}.ds-boton{display:inline-flex;align-items:center;justify-content:center;gap:1rem;min-height:56px;padding:.9rem 1.6rem;font:750 1.03rem/1.1 \"DM Sans\",Arial,sans-serif;background:var(--rojo,#c41b25);color:var(--papel,#fff5df);border:0;border-radius:5rem;cursor:pointer;transition:background-color .25s,color .25s,transform .25s var(--ease,cubic-bezier(.17,.8,.25,1))}.ds-icon{transition:transform .3s var(--ease,cubic-bezier(.17,.8,.25,1))}.ds-boton:hover:not(:disabled){background:var(--tinta,#391e17);color:var(--papel,#fff5df);transform:translateY(-2px)}.ds-boton:hover .ds-icon{transform:translateX(2px)}.ds-boton:focus-visible{outline:3px solid var(--tinta,#391e17);outline-offset:4px}.ds-boton:active:not(:disabled){transform:scale(.97)}.ds-boton:disabled{opacity:.6;cursor:default} @media(prefers-reduced-motion:reduce){[class^=\"ds-\"],[class^=\"ds-\"]::after,.ds-icon{transition:none}}"
+    },
+    {
+      "name": "Acción sobre rojo",
+      "refersTo": "boton-inverso",
+      "kind": "button",
+      "description": "Suma el pote a la comanda.",
+      "html": "<div class=\"ds-fondo\"><button type=\"button\" class=\"ds-boton\">Sumar al pedido <svg class=\"ds-icon\" aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3\"/></svg></button></div>",
+      "css": ".ds-fondo{background:var(--rojo,#c41b25);padding:.8rem}.ds-boton{display:inline-flex;align-items:center;justify-content:center;gap:1rem;min-height:56px;padding:.9rem 1.6rem;font:750 1.03rem/1.1 \"DM Sans\",Arial,sans-serif;background:var(--papel,#fff5df);color:var(--rojo,#c41b25);border:0;border-radius:5rem;cursor:pointer;transition:background-color .25s,color .25s,transform .25s var(--ease,cubic-bezier(.17,.8,.25,1))}.ds-icon{transition:transform .3s var(--ease,cubic-bezier(.17,.8,.25,1))}.ds-boton:hover:not(:disabled){background:var(--tinta,#391e17);color:var(--papel,#fff5df);transform:translateY(-2px)}.ds-boton:hover .ds-icon{transform:translateX(2px)}.ds-boton:focus-visible{outline:3px solid var(--papel,#fff5df);outline-offset:4px}.ds-boton:active:not(:disabled){transform:scale(.97)}.ds-boton:disabled{opacity:.6;cursor:default} @media(prefers-reduced-motion:reduce){[class^=\"ds-\"],[class^=\"ds-\"]::after,.ds-icon{transition:none}}"
+    },
+    {
+      "name": "Acción en destacados",
+      "refersTo": "boton-destacado",
+      "kind": "button",
+      "description": "Agrega la bocha elegida sobre un fondo de sabor claro.",
+      "html": "<div class=\"ds-fondo\"><button type=\"button\" class=\"ds-boton\">Agregar a mi pote <svg class=\"ds-icon\" aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h16M12 4v16\"/></svg></button></div>",
+      "css": ".ds-fondo{background:#dae5aa;padding:.8rem}.ds-boton{display:inline-flex;align-items:center;justify-content:center;gap:1rem;min-height:56px;padding:.9rem 1.6rem;font:750 1.03rem/1.1 \"DM Sans\",Arial,sans-serif;background:var(--tinta,#391e17);color:var(--papel,#fff5df);border:0;border-radius:5rem;cursor:pointer;transition:background-color .25s,color .25s,transform .25s var(--ease,cubic-bezier(.17,.8,.25,1))}.ds-icon{transition:transform .3s var(--ease,cubic-bezier(.17,.8,.25,1))}.ds-boton:hover:not(:disabled){background:var(--rojo,#c41b25);color:var(--papel,#fff5df);transform:translateY(-2px)}.ds-boton:hover .ds-icon{transform:translateX(2px)}.ds-boton:focus-visible{outline:3px solid var(--tinta,#391e17);outline-offset:4px}.ds-boton:active:not(:disabled){transform:scale(.97)}.ds-boton:disabled{opacity:.6;cursor:default} @media(prefers-reduced-motion:reduce){[class^=\"ds-\"],[class^=\"ds-\"]::after,.ds-icon{transition:none}}"
+    },
+    {
+      "name": "Enlace subrayado",
+      "refersTo": "subrayado",
+      "kind": "button",
+      "description": "Acción secundaria junto a una foto de producto.",
+      "html": "<a class=\"ds-enlace\" href=\"#carta\">Ver tortas y postres <svg class=\"ds-icon\" aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12h18m-8-8 8 8-8 8\"/></svg></a>",
+      "css": ".ds-enlace{display:inline-flex;position:relative;align-items:center;gap:.6em;min-height:48px;color:var(--tinta,#391e17);font:750 1rem/1.1 \"DM Sans\",Arial,sans-serif;text-decoration:none}.ds-enlace::after{content:\"\";position:absolute;bottom:5px;left:0;width:100%;height:1.5px;background:currentColor;transform-origin:left;transition:transform .35s var(--ease,cubic-bezier(.17,.8,.25,1))}.ds-enlace:hover::after{transform:scaleX(.35)}.ds-icon{transition:transform .3s var(--ease,cubic-bezier(.17,.8,.25,1))}.ds-enlace:hover .ds-icon{transform:translate(2px,-2px)}.ds-enlace:focus-visible{outline:3px solid currentColor;outline-offset:4px} @media(prefers-reduced-motion:reduce){[class^=\"ds-\"],[class^=\"ds-\"]::after,.ds-icon{transition:none}}"
+    },
+    {
+      "name": "Navegación de escritorio",
+      "refersTo": "navegacion",
+      "kind": "nav",
+      "description": "Subrayado rojo en el enlace actual y al pasar el puntero.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Principal\"><a href=\"#carta\">La carta</a><a href=\"historia.html\" aria-current=\"page\">Nuestra historia</a><a href=\"#visitanos\">Visitanos</a></nav>",
+      "css": ".ds-nav{background:var(--papel,#fff5df);color:var(--tinta,#391e17);display:flex;flex-wrap:wrap;gap:clamp(1.5rem,3.3vw,4rem);padding:.65rem}.ds-nav a{position:relative;display:flex;align-items:center;min-height:46px;font:750 1rem/1.48 \"DM Sans\",Arial,sans-serif;text-decoration:none;color:inherit}.ds-nav a::after{content:\"\";position:absolute;bottom:5px;left:0;height:2px;width:100%;background:var(--rojo,#c41b25);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease,cubic-bezier(.17,.8,.25,1))}.ds-nav a:is([aria-current],:hover){color:var(--rojo,#c41b25)}.ds-nav a:is([aria-current],:hover)::after{transform:scaleX(1)}.ds-nav a:focus-visible{outline:3px solid currentColor;outline-offset:4px} @media(prefers-reduced-motion:reduce){[class^=\"ds-\"],[class^=\"ds-\"]::after,.ds-icon{transition:none}}"
+    },
+    {
+      "name": "Categorías de la carta",
+      "refersTo": "filtro",
+      "kind": "chip",
+      "description": "El filtro activo se reconoce por el relleno rojo.",
+      "html": "<div role=\"group\" aria-label=\"Categorías\" class=\"ds-filtros\"><button aria-pressed=\"true\">Todos</button><button aria-pressed=\"false\">Frutales</button></div>",
+      "css": ".ds-filtros{display:flex;flex-wrap:wrap;gap:.3rem;background:var(--papel,#fff5df);padding:.6rem}.ds-filtros button{color:var(--tinta,#391e17);font:680 .91rem/1.48 \"DM Sans\",Arial,sans-serif;border:1px solid currentColor;border-radius:2rem;background:none;min-height:44px;cursor:pointer;padding:.5rem .95rem;transition:background-color .25s,color .25s}.ds-filtros button:hover{color:var(--rojo,#c41b25)}.ds-filtros button[aria-pressed=true]{background:var(--rojo,#c41b25);border-color:var(--rojo,#c41b25);color:var(--papel,#fff5df)}.ds-filtros button:focus-visible{outline:3px solid var(--tinta,#391e17);outline-offset:4px}.ds-filtros button:active{transform:scale(.97)} @media(prefers-reduced-motion:reduce){[class^=\"ds-\"],[class^=\"ds-\"]::after,.ds-icon{transition:none}}"
+    },
+    {
+      "name": "Buscador",
+      "refersTo": "buscador",
+      "kind": "input",
+      "description": "Etiqueta visible y borde rojo al enfocar.",
+      "html": "<label class=\"ds-buscar\"><svg class=\"ds-icon\" aria-hidden=\"true\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6\"/></svg> Buscar<input type=\"search\" autocomplete=\"off\" placeholder=\"Ej. chocolate\"></label>",
+      "css": ".ds-buscar{display:flex;align-items:center;gap:.45rem;color:var(--tinta,#391e17);font:700 .93rem/1.48 \"DM Sans\",Arial,sans-serif;padding-left:.85rem;border:1px solid var(--linea,#391e1738);border-radius:.35rem;background:#fffcf6}.ds-buscar:focus-within{border-color:var(--rojo,#c41b25)}.ds-buscar input{min-width:0;flex:1;margin-left:.2rem;min-height:46px;padding:.4rem .3rem;font:500 1rem/1.48 \"DM Sans\",Arial,sans-serif;border:0;color:inherit;background:none}.ds-buscar input::placeholder{opacity:1;color:var(--suave,#755949)}.ds-buscar input:focus-visible{outline:3px solid var(--rojo,#c41b25);outline-offset:1px} @media(prefers-reduced-motion:reduce){[class^=\"ds-\"],[class^=\"ds-\"]::after,.ds-icon{transition:none}}"
+    },
+    {
+      "name": "Fila de la carta",
+      "refersTo": "gusto",
+      "kind": "custom",
+      "description": "El nombre y la categoría comparten un único botón para elegir el gusto.",
+      "html": "<div class=\"ds-carta\"><button aria-pressed=\"false\"><span><strong>Chocolate</strong><small>Deliciosos</small></span><span class=\"ds-suma\"><svg class=\"ds-icon\" aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h16M12 4v16\"/></svg></span></button><button aria-pressed=\"true\"><span><strong>Ananá</strong><small>Frutales · De agua</small></span><span class=\"ds-suma\"><svg class=\"ds-icon\" aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3 12 6 6L21 5\"/></svg></span></button></div>",
+      "css": ".ds-carta{background:var(--papel,#fff5df);padding:.5rem}.ds-carta button{border:0;border-top:1px solid var(--linea,#391e1738);background:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:.5rem;width:100%;padding:1.15rem 0;color:var(--tinta,#391e17)}.ds-carta strong{font:670 clamp(1.18rem,1.55vw,1.6rem)/1.15 var(--titulo,Fraunces,Georgia,serif);letter-spacing:-.025em}.ds-carta small{display:block;color:var(--suave,#755949);margin-top:.3em;font:500 .9rem/1.48 \"DM Sans\",Arial,sans-serif}.ds-suma{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid;display:grid;place-items:center;color:var(--rojo,#c41b25);transition:background .22s,color .22s}.ds-carta button:is(:hover,[aria-pressed=true]) strong{color:var(--rojo,#c41b25)}.ds-carta button[aria-pressed=true] .ds-suma{color:var(--papel,#fff5df);background:var(--rojo,#c41b25)}.ds-carta button:hover .ds-suma{color:var(--papel,#fff5df);background:var(--tinta,#391e17)}.ds-carta button:active{transform:scale(.97)}.ds-carta button:focus-visible{outline:3px solid currentColor;outline-offset:4px} @media(prefers-reduced-motion:reduce){[class^=\"ds-\"],[class^=\"ds-\"]::after,.ds-icon{transition:none}}"
+    },
+    {
+      "name": "Tamaños del pote",
+      "refersTo": "tamano",
+      "kind": "custom",
+      "description": "Las tres opciones indican cuántos gustos entran en cada pote.",
+      "html": "<div class=\"ds-tamanos\" role=\"group\" aria-label=\"Elegí el tamaño\"><button aria-pressed=\"false\"><strong>¼ kg</strong><small>Hasta 3 gustos</small></button><button aria-pressed=\"true\"><strong>½ kg</strong><small>Hasta 3 gustos</small></button><button aria-pressed=\"false\"><strong>1 kg</strong><small>Hasta 4 gustos</small></button></div>",
+      "css": ".ds-tamanos{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;background:var(--rojo,#c41b25);padding:1rem}.ds-tamanos button{display:grid;justify-items:center;gap:.35em;cursor:pointer;padding:1rem .25rem;border-radius:8px;border:1px solid currentColor;font:500 1rem/1.48 \"DM Sans\",Arial,sans-serif;background:none;color:var(--papel,#fff5df);transition:background-color .25s,color .25s}.ds-tamanos button:hover{background:#fff5df22}.ds-tamanos button[aria-pressed=true]{background:var(--papel,#fff5df);color:var(--rojo,#c41b25)}.ds-tamanos strong{font:780 clamp(1.6rem,3.2vw,3rem)/1 var(--titulo,Fraunces,Georgia,serif);letter-spacing:-.03em}.ds-tamanos small{font-weight:680}.ds-tamanos button:focus-visible{outline:3px solid var(--papel,#fff5df);outline-offset:4px}.ds-tamanos button:active{transform:scale(.97)} @media(prefers-reduced-motion:reduce){[class^=\"ds-\"],[class^=\"ds-\"]::after,.ds-icon{transition:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El afiche de la heladería de Alvear",
+    "overview": "La cartelería de Piré combina letras rojas sobre crema con fotos que dejan ver las vetas de cada bocha. El sello de montaña marca el origen y el logo triangular identifica el local.\n\nAl elegir gustos, la foto cede espacio a una carta de renglones finos. El pote visto desde arriba y la comanda con líneas punteadas muestran qué se va a pedir.",
+    "keyCharacteristics": [
+      "Fotos de producto recortadas sobre color pleno.",
+      "Títulos de imprenta y texto breve en voseo.",
+      "Postal familiar con margen blanco y sello circular."
+    ],
+    "rules": [
+      {
+        "name": "Color del gusto",
+        "body": "Al cambiar la bocha destacada, cambiá también el fondo. Usá texto crema sobre chocolate y tinta sobre pistacho, frutilla y dulce de leche.",
+        "section": "colors"
+      },
+      {
+        "name": "Lectura del afiche",
+        "body": "El cucurucho puede cruzar las letras. Dejá visibles el acento de Piré y los llamados a la acción.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Conservá el logo triangular original y la foto completa del carrito.",
+      "Mostrá la categoría de cada gusto y confirmá la selección con un ícono y el recuento."
+    ],
+    "donts": [
+      "Evitá que el sello tape al repartidor o el carrito.",
+      "Evitá asignar un fondo de color a cada renglón de la carta."
+    ]
+  }
+}
