@@ -1,3 +1,6 @@
 # Capturas de verificación (CDP/Chrome). No se versionan.
 shots-*/
 chrome-prof/
+.taste-skill/
+dist/
+node_modules/
